@@ -1,12 +1,5 @@
 import 'package:flutter/material.dart';
 
-class ThemeProvider with ChangeNotifier {
-  bool isDarkMode = false;
+ValueNotifier themeMode = ValueNotifier('light');
 
-  ThemeMode get themeMode => isDarkMode ? ThemeMode.dark : ThemeMode.light;
-
-  void toggleTheme() {
-    isDarkMode = !isDarkMode;
-    notifyListeners();
-  }
-}
+//ValueNotifier colorMode = ValueNotifier(Colors.blue);

@@ -1,51 +1,31 @@
+import 'package:desarrollo_movil_lfcoelloc_202562/dashboard_view.dart';
+import 'package:desarrollo_movil_lfcoelloc_202562/registro_view.dart';
+import 'package:desarrollo_movil_lfcoelloc_202562/services/theme_service.dart';
 import 'package:flutter/material.dart';
-import 'dashboard_view.dart';
-import 'registro_view.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(const MyApp());
 }
 
-class MainApp extends StatefulWidget {
-  const MainApp({super.key});
-
-  @override
-  State<MainApp> createState() => _MainAppState();
-}
-
-class _MainAppState extends State<MainApp> {
-  ThemeMode _themeMode = ThemeMode.light;
-
-  // Función para cambiar tema
-  void toggleTheme() {
-    setState(() {
-      _themeMode = _themeMode == ThemeMode.light
-          ? ThemeMode.dark
-          : ThemeMode.light;
-    });
-  }
-
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.deepPurple,
-          brightness: Brightness.light,
-        ),
-      ),
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.deepPurple,
-          brightness: Brightness.dark,
-        ),
-      ),
-      themeMode: _themeMode,
-      home: MyHomePage(
-        title: 'Flutter Demo Home Page',
-        onToggleTheme: toggleTheme,
-      ),
+    return ValueListenableBuilder(
+      valueListenable: themeMode,
+      builder: (context, themeModeValue, child) {
+        return MaterialApp(
+          title: 'Flutter Demo',
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: Colors.purple,
+              brightness: themeModeValue == 'dark'
+                  ? Brightness.dark
+                  : Brightness.light,
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -143,10 +123,7 @@ class _MyHomePageState extends State<MyHomePage> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) =>
-                        DashboardView(onToggleTheme: widget.onToggleTheme),
-                  ),
+                  MaterialPageRoute(builder: (context) => DashboardView()),
                 );
               },
               child: const Text('Acceder'),
